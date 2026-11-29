@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Senhas - Guia Digital Seguro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="img/favicon-ifsp.png">
+</head>
+<body>
+
+    <!-- Faixa Superior de Contato -->
+    <div class="top-contact-bar">
+        <div class="container top-contact-content">
+            <span class="contact-label">Contato:</span>
+            <div class="social-links" aria-label="Contato do projeto por e-mail">
+                <a href="mailto:vinicius.marcos@aluno.ifsp.edu.br">
+                    <svg class="social-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        <polyline points="2,6 12,13 22,6"></polyline>
+                    </svg>
+                    <span>E-mail</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-container">
+                <img src="img/logo-ifsp.png" alt="Logo IFSP Câmpus Bragança Paulista" class="logo-img">
+            </div>
+
+            <div class="header-text">
+                <h1>Simulador de Força de Senha</h1>
+                <p>Teste rápido para avaliar o nível de segurança de uma senha de exemplo</p>
+                <span class="badge">Guia Digital Seguro - IFSP Bragança Paulista</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Acessibilidade -->
+    <div class="accessibility-bar">
+        <div class="container">
+            <span>Acessibilidade:</span>
+            <button type="button" onclick="mudarFonte(1)" aria-label="Aumentar fonte">A+</button>
+            <button type="button" onclick="mudarFonte(-1)" aria-label="Diminuir fonte">A-</button>
+            <button type="button" onclick="alternarContraste()" aria-label="Alternar alto contraste">Alto Contraste</button>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <main class="container">
+        <section class="section">
+            <div class="quiz-topo">
+                <h2>Testar Senha</h2>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <a href="index.html" class="btn-voltar">← Página inicial</a>
+                    <a href="quiz.html" class="btn-voltar">Ir para o quiz</a>
+                </div>
+            </div>
+
+            <p class="quiz-intro">
+                Digite uma senha de exemplo abaixo (nunca use a sua senha real de banco ou e-mail) para ver a avaliação:
+            </p>
+
+            <div class="card">
+                <label for="campo-senha" style="display: block; font-weight: bold; margin-bottom: 0.5rem;">
+                    Senha de teste:
+                </label>
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                    <input
+                        type="text"
+                        id="campo-senha"
+                        placeholder="Ex.: Seguranca#2026"
+                        style="flex: 1 1 220px; padding: 0.6rem 0.8rem; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem;"
+                    >
+                    <button type="button" class="btn-quiz" onclick="avaliarSenha()">Verificar senha</button>
+                </div>
+
+                <div id="resultado-senha" class="resposta-quiz"></div>
+
+                <ul style="margin-top: 1rem; padding-left: 1.2rem; font-size: 0.92rem;">
+                    <li id="criterio-tamanho">Pelo menos 8 caracteres</li>
+                    <li id="criterio-maiuscula">Pelo menos uma letra maiúscula (A–Z)</li>
+                    <li id="criterio-numero">Pelo menos um número (0–9)</li>
+                    <li id="criterio-simbolo">Pelo menos um símbolo (ex.: @, #, !, $)</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <p><strong>Equipe de Elaboração:</strong> Kaique, Marcos Vinícius, Marcus Antonio, Pedro</p>
+            <p>Disciplina: Extensão como Metodologia de Ensino 1 | IFSP Bragança Paulista</p>
+        </div>
+    </footer>
+
+    <script>
+        let tamanhoAtual = 100;
+
+        function mudarFonte(direcao) {
+            tamanhoAtual += direcao * 10;
+            if (tamanhoAtual < 90) tamanhoAtual = 90;
+            if (tamanhoAtual > 140) tamanhoAtual = 140;
+
+            document.body.style.fontSize = tamanhoAtual + '%';
+        }
+
+        function alternarContraste() {
+            document.body.classList.toggle('alto-contraste');
+        }
+
+        function avaliarSenha() {
+            const senha = document.getElementById('campo-senha').value;
+            const resultado = document.getElementById('resultado-senha');
+
+            const temTamanho = senha.length >= 8;
+            const temMaiuscula = /[A-Z]/.test(senha);
+            const temNumero = /[0-9]/.test(senha);
+            const temSimbolo = /[^A-Za-z0-9]/.test(senha);
+
+            document.getElementById('criterio-tamanho').style.fontWeight = temTamanho ? 'bold' : 'normal';
+            document.getElementById('criterio-maiuscula').style.fontWeight = temMaiuscula ? 'bold' : 'normal';
+            document.getElementById('criterio-numero').style.fontWeight = temNumero ? 'bold' : 'normal';
+            document.getElementById('criterio-simbolo').style.fontWeight = temSimbolo ? 'bold' : 'normal';
+
+            if (senha.length === 0) {
+                resultado.innerHTML = '<strong>Atenção:</strong> Digite uma senha de exemplo para testar.';
+                resultado.className = 'resposta-quiz incorreta';
+                return;
+            }
+
+            let pontos = 0;
+            if (temTamanho) pontos++;
+            if (temMaiuscula) pontos++;
+            if (temNumero) pontos++;
+            if (temSimbolo) pontos++;
+
+            const senhaComum = senha.toLowerCase().includes('123456') || senha.toLowerCase().includes('senha');
+
+            if (senhaComum || pontos <= 1) {
+                resultado.innerHTML = '<strong>Senha Fraca:</strong> Fácil de adivinhar. Use pelo menos 8 caracteres misturando letras, números e símbolos.';
+                resultado.className = 'resposta-quiz incorreta';
+            } else if (pontos <= 3) {
+                resultado.innerHTML = '<strong>Senha Média:</strong> Já tem alguma proteção, mas pode melhorar adicionando mais variedade de caracteres ou tamanho.';
+                resultado.className = 'resposta-quiz incorreta';
+            } else {
+                resultado.innerHTML = '<strong>Senha Forte:</strong> Reúne tamanho adequado, letra maiúscula, número e símbolo.';
+                resultado.className = 'resposta-quiz correta';
+            }
+        }
+    </script>
+</body>
+</html>

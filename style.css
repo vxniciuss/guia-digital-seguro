@@ -1,0 +1,450 @@
+/* Variáveis de Cores e Estilos Gerais */
+:root {
+    --primary-color: #004d40;
+    --secondary-color: #00796b;
+    --accent-color: #ffb300;
+    --bg-color: #f8f9fa;
+    --text-color: #333333;
+    --card-bg: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: font-size 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Utilitários */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Faixa Superior de Contato */
+.top-contact-bar {
+    background-color: #00332b;
+    color: #ffffff;
+    padding: 0.45rem 0;
+    font-size: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.top-contact-content {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.contact-label {
+    opacity: 0.9;
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #ffffff;
+    text-decoration: none;
+    background-color: rgba(255, 255, 255, 0.14);
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.social-links a:hover {
+    background-color: var(--accent-color);
+    color: #000000;
+}
+
+.social-icon {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    min-height: 16px;
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Cabeçalho */
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 2.5rem 1rem;
+    text-align: center;
+    border-bottom: 5px solid var(--secondary-color);
+}
+
+.header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+/* Caixa branca ao redor da logo para destacar no fundo verde */
+.logo-container {
+    background: #ffffff;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    display: inline-block;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logo-img {
+    max-height: 55px;
+    width: auto;
+    display: block;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.95;
+    margin-bottom: 1rem;
+}
+
+.badge {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+/* Barra de Acessibilidade */
+.accessibility-bar {
+    background-color: #263238;
+    color: white;
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+}
+
+.accessibility-bar .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.accessibility-bar button {
+    background: #37474f;
+    color: white;
+    border: 1px solid #546e7a;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.accessibility-bar button:hover {
+    background: var(--secondary-color);
+}
+
+/* Seções e Conteúdo */
+.section {
+    margin: 2.5rem 0;
+}
+
+.section h2 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+    border-bottom: 2px solid #b2dfdb;
+    padding-bottom: 0.3rem;
+}
+
+/* Grid de Cards (Público-Alvo) */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border-top: 4px solid var(--secondary-color);
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+}
+
+/* Dicas Expansíveis dentro dos Cards */
+.dicas-box {
+    margin-top: 1rem;
+    background-color: #f1f8f6;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--secondary-color);
+}
+
+.dicas-box summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.dicas-box ul {
+    margin-top: 0.6rem;
+    padding-left: 1.2rem;
+    font-size: 0.95rem;
+}
+
+.dicas-box li {
+    margin-bottom: 0.35rem;
+}
+
+/* Lista de Etapas */
+.steps-list {
+    list-style: none;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.steps-list li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.steps-list li:last-child {
+    border-bottom: none;
+}
+
+/* Chamada do Quiz na Página Inicial */
+.quiz-chamada {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid var(--accent-color);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+.quiz-chamada p {
+    max-width: 720px;
+}
+
+.btn-quiz,
+.btn-voltar {
+    display: inline-block;
+    text-decoration: none;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-weight: bold;
+    padding: 0.7rem 1.3rem;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-quiz:hover,
+.btn-voltar:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.quiz-topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.quiz-topo h2 {
+    margin-bottom: 0;
+    flex: 1 1 240px;
+}
+
+/* Cards e Respostas do Quiz (quiz.html) */
+.quiz-intro {
+    margin-bottom: 1rem;
+}
+
+.quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.quiz-card {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border-top: 4px solid var(--accent-color);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+}
+
+.situacao {
+    margin: 0;
+}
+
+.quiz-botoes {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+}
+
+.quiz-botoes button {
+    flex: 1;
+    padding: 0.55rem 0.8rem;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.quiz-botoes button:hover {
+    background-color: var(--secondary-color);
+}
+
+.resposta-quiz {
+    font-size: 0.92rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 6px;
+    margin: 0;
+    display: none;
+}
+
+.resposta-quiz.correta {
+    display: block;
+    background-color: #e8f5e9;
+    color: #1b5e20;
+    border-left: 4px solid #2e7d32;
+}
+
+.resposta-quiz.incorreta {
+    display: block;
+    background-color: #ffebee;
+    color: #b71c1c;
+    border-left: 4px solid #c62828;
+}
+
+/* Alto Contraste para os novos blocos */
+body.alto-contraste .quiz-chamada {
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #ffffff;
+    box-shadow: none;
+}
+
+body.alto-contraste .btn-quiz,
+body.alto-contraste .btn-voltar {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+body.alto-contraste .btn-quiz:hover,
+body.alto-contraste .btn-voltar:hover {
+    background-color: #d9d9d9;
+    color: #000000;
+}
+
+/* Modo Alto Contraste (Preto e Branco) */
+body.alto-contraste {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+body.alto-contraste header,
+body.alto-contraste footer,
+body.alto-contraste .accessibility-bar,
+body.alto-contraste .top-contact-bar {
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+body.alto-contraste .card,
+body.alto-contraste .steps-list,
+body.alto-contraste .quiz-card,
+body.alto-contraste .dicas-box {
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #ffffff;
+    box-shadow: none;
+}
+
+body.alto-contraste .section h2,
+body.alto-contraste .card h3,
+body.alto-contraste .dicas-box summary {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+}
+
+body.alto-contraste .badge,
+body.alto-contraste .quiz-botoes button,
+body.alto-contraste .accessibility-bar button,
+body.alto-contraste .social-links a {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+body.alto-contraste .social-links a:hover,
+body.alto-contraste .accessibility-bar button:hover,
+body.alto-contraste .quiz-botoes button:hover {
+    background-color: #d9d9d9;
+    color: #000000;
+}
+
+/* Rodapé */
+footer {
+    background-color: #1f2937;
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 3rem;
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 0.3rem 0;
+    opacity: 0.9;
+}

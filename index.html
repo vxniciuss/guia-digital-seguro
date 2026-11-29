@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conscientização Digital - IFSP Bragança Paulista</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="img/favicon-ifsp.png">
+</head>
+<body>
+
+    <!-- Faixa Superior de Contato -->
+    <div class="top-contact-bar">
+        <div class="container top-contact-content">
+            <span class="contact-label">Contato:</span>
+            <div class="social-links" aria-label="Contato do projeto por e-mail">
+                <a href="mailto:vinicius.marcos@aluno.ifsp.edu.br">
+                    <svg class="social-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        <polyline points="2,6 12,13 22,6"></polyline>
+                    </svg>
+                    <span>E-mail</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-container">
+                <img src="img/logo-ifsp.png" alt="Logo IFSP Câmpus Bragança Paulista" class="logo-img">
+            </div>
+
+            <div class="header-text">
+                <h1>Guia Digital Seguro</h1>
+                <p>Conscientização Intergeracional sobre Proteção de Dados e Riscos Digitais</p>
+                <span class="badge">IFSP - Câmpus Bragança Paulista</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Acessibilidade -->
+    <div class="accessibility-bar">
+        <div class="container">
+            <span>Acessibilidade:</span>
+            <button type="button" onclick="mudarFonte(1)" aria-label="Aumentar fonte">A+</button>
+            <button type="button" onclick="mudarFonte(-1)" aria-label="Diminuir fonte">A-</button>
+            <button type="button" onclick="alternarContraste()" aria-label="Alternar alto contraste">Alto Contraste</button>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <main class="container">
+        <section class="section">
+            <h2>Sobre a Ação de Extensão</h2>
+            <p>
+                Este projeto conecta os conhecimentos técnicos do curso de <strong>Tecnologia em Análise e Desenvolvimento de Sistemas (TADS)</strong>
+                ao compromisso social. Nosso objetivo é promover o letramento digital, prevenindo contra golpes financeiros,
+                engenharia social, vazamento de dados e abordagens maliciosas.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>Públicos-Alvo e Focos de Atuação</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Adolescentes (12 a 17 anos)</h3>
+                    <p>Foco em segurança nas redes sociais (TikTok, Instagram), prevenção ao <em>cyberbullying</em>, <em>grooming</em> e exposição de dados pessoais.</p>
+                    <details class="dicas-box">
+                        <summary>Ver dicas rápidas</summary>
+                        <ul>
+                            <li>Mantenha contas pessoais privadas e revise seguidores.</li>
+                            <li>Não aceite convites de desconhecidos nem envie fotos íntimas.</li>
+                            <li>Ative a verificação em duas etapas nas redes.</li>
+                            <li>Desconfie de fotos, áudios ou vídeos manipulados por IA e não compartilhe imagens de outras pessoas sem autorização.</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <div class="card">
+                    <h3>Adultos</h3>
+                    <p>Foco em roubo de identidade, fraudes corporativas, vazamento de dados bancários e segurança em transações digitais.</p>
+                    <details class="dicas-box">
+                        <summary>Ver dicas rápidas</summary>
+                        <ul>
+                            <li>Desconfie de boletos, links ou cobranças fora do padrão.</li>
+                            <li>Desconfie de perfis fakes feitos por IA, clonagem de voz ou imagem e pedidos urgentes de dinheiro.</li>
+                            <li>Não exponha rotina, escola ou localização de crianças e adolescentes na internet.</li>
+                            <li>Use senhas fortes e diferentes para e-mail e bancos, evitando Wi-Fi público aberto.</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <div class="card">
+                    <h3>Idosos (60+ anos)</h3>
+                    <p>Foco na prevenção contra falsas centrais telefônicas, golpes de Pix, empréstimos fraudulentos e engenharia social.</p>
+                    <details class="dicas-box">
+                        <summary>Ver dicas rápidas</summary>
+                        <ul>
+                            <li>Bancos não ligam pedindo senha, token ou transferência de segurança.</li>
+                            <li>Em caso de pedido de dinheiro por mensagem, ligue por voz para confirmar.</li>
+                            <li>Peça ajuda a um familiar de confiança antes de clicar em promoções.</li>
+                        </ul>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Etapas do Projeto</h2>
+            <ul class="steps-list">
+                <li><strong>1. Diagnóstico:</strong> Rodas de conversa e formulários para mapear o letramento digital da comunidade.</li>
+                <li><strong>2. Materiais Didáticos:</strong> Criação de cartilhas impressas e manuais digitais responsivos.</li>
+                <li><strong>3. Oficinas Práticas:</strong> Realização de 4 oficinas abordando configurações de privacidade e segurança.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Teste Rápido: Golpe ou Seguro?</h2>
+            <div class="quiz-chamada">
+                <p>
+                    Quer testar na prática se você reconhece golpes digitais, mensagens falsas e perfis suspeitos?
+                    Abra o quiz interativo em uma página dedicada ou experimente o simulador de senhas.
+                </p>
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                    <a href="quiz.html" class="btn-quiz">Inicie o quiz</a>
+                    <a href="simulador.html" class="btn-voltar">Simulador de senha</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <p><strong>Equipe de Elaboração:</strong> Kaique, Marcos Vinícius, Marcus Antonio, Pedro</p>
+            <p>Disciplina: Extensão como Metodologia de Ensino 1 | IFSP Bragança Paulista</p>
+        </div>
+    </footer>
+
+    <script>
+        let tamanhoAtual = 100;
+
+        function mudarFonte(direcao) {
+            tamanhoAtual += direcao * 10;
+            if (tamanhoAtual < 90) tamanhoAtual = 90;
+            if (tamanhoAtual > 140) tamanhoAtual = 140;
+
+            document.body.style.fontSize = tamanhoAtual + '%';
+        }
+
+        function alternarContraste() {
+            document.body.classList.toggle('alto-contraste');
+        }
+    </script>
+</body>
+</html>

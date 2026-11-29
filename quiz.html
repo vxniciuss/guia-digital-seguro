@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Golpe ou Seguro? - Guia Digital Seguro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="img/favicon-ifsp.png">
+</head>
+<body>
+
+    <!-- Faixa Superior de Contato -->
+    <div class="top-contact-bar">
+        <div class="container top-contact-content">
+            <span class="contact-label">Contato:</span>
+            <div class="social-links" aria-label="Contato do projeto por e-mail">
+                <a href="mailto:vinicius.marcos@aluno.ifsp.edu.br">
+                    <svg class="social-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        <polyline points="2,6 12,13 22,6"></polyline>
+                    </svg>
+                    <span>E-mail</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-container">
+                <img src="img/logo-ifsp.png" alt="Logo IFSP Câmpus Bragança Paulista" class="logo-img">
+            </div>
+
+            <div class="header-text">
+                <h1>Quiz: Golpe ou Seguro?</h1>
+                <p>Teste sua atenção contra fraudes digitais, engenharia social e perfis falsos</p>
+                <span class="badge">Guia Digital Seguro - IFSP Bragança Paulista</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Acessibilidade -->
+    <div class="accessibility-bar">
+        <div class="container">
+            <span>Acessibilidade:</span>
+            <button type="button" onclick="mudarFonte(1)" aria-label="Aumentar fonte">A+</button>
+            <button type="button" onclick="mudarFonte(-1)" aria-label="Diminuir fonte">A-</button>
+            <button type="button" onclick="alternarContraste()" aria-label="Alternar alto contraste">Alto Contraste</button>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal do Quiz -->
+    <main class="container">
+        <section class="section">
+            <div class="quiz-topo">
+                <h2>Responda às Situações</h2>
+                <a href="index.html" class="btn-voltar">← Voltar para a página inicial</a>
+                <a href="simulador.html" class="btn-voltar">Simulador de senha →</a>
+            </div>
+            <p class="quiz-intro">Escolha <strong>É Golpe</strong> ou <strong>É Seguro</strong> em cada situação para ver a explicação:</p>
+
+            <div class="quiz-grid">
+                <!-- Situação 1 -->
+                <div class="quiz-card">
+                    <p class="situacao"><strong>Situação 1:</strong> Você recebe mensagem de um número desconhecido dizendo ser do suporte pedindo o código de 6 dígitos que acabou de chegar por SMS.</p>
+                    <div class="quiz-botoes">
+                        <button type="button" onclick="responderQuiz('q1', 'golpe')">É Golpe</button>
+                        <button type="button" onclick="responderQuiz('q1', 'seguro')">É Seguro</button>
+                    </div>
+                    <p id="resposta-q1" class="resposta-quiz"></p>
+                </div>
+
+                <!-- Situação 2 -->
+                <div class="quiz-card">
+                    <p class="situacao"><strong>Situação 2:</strong> Você digita o endereço oficial do seu banco no navegador, confere o cadeado de segurança e consulta seu saldo pela área logada.</p>
+                    <div class="quiz-botoes">
+                        <button type="button" onclick="responderQuiz('q2', 'golpe')">É Golpe</button>
+                        <button type="button" onclick="responderQuiz('q2', 'seguro')">É Seguro</button>
+                    </div>
+                    <p id="resposta-q2" class="resposta-quiz"></p>
+                </div>
+
+                <!-- Situação 3 -->
+                <div class="quiz-card">
+                    <p class="situacao"><strong>Situação 3:</strong> Chega um link por WhatsApp com "promoção imperdível de empréstimo aprovado na hora" pedindo foto do RG e selfie.</p>
+                    <div class="quiz-botoes">
+                        <button type="button" onclick="responderQuiz('q3', 'golpe')">É Golpe</button>
+                        <button type="button" onclick="responderQuiz('q3', 'seguro')">É Seguro</button>
+                    </div>
+                    <p id="resposta-q3" class="resposta-quiz"></p>
+                </div>
+
+                <!-- Situação 4 -->
+                <div class="quiz-card">
+                    <p class="situacao"><strong>Situação 4:</strong> Um perfil recém-criado com foto de garota muito bonita começa a conversar do nada e pede fotos íntimas ou tenta chantagear com montagem feita por IA.</p>
+                    <div class="quiz-botoes">
+                        <button type="button" onclick="responderQuiz('q4', 'golpe')">É Golpe</button>
+                        <button type="button" onclick="responderQuiz('q4', 'seguro')">É Seguro</button>
+                    </div>
+                    <p id="resposta-q4" class="resposta-quiz"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <p><strong>Equipe de Elaboração:</strong> Kaique, Marcos Vinícius, Marcus Antonio, Pedro</p>
+            <p>Disciplina: Extensão como Metodologia de Ensino 1 | IFSP Bragança Paulista</p>
+        </div>
+    </footer>
+
+    <script>
+        let tamanhoAtual = 100;
+
+        function mudarFonte(direcao) {
+            tamanhoAtual += direcao * 10;
+            if (tamanhoAtual < 90) tamanhoAtual = 90;
+            if (tamanhoAtual > 140) tamanhoAtual = 140;
+
+            document.body.style.fontSize = tamanhoAtual + '%';
+        }
+
+        function alternarContraste() {
+            document.body.classList.toggle('alto-contraste');
+        }
+
+        function responderQuiz(pergunta, escolha) {
+            const elementoResposta = document.getElementById('resposta-' + pergunta);
+            let acertou = false;
+            let explicacao = '';
+
+            if (pergunta === 'q1') {
+                acertou = (escolha === 'golpe');
+                explicacao = 'Nunca compartilhe códigos de verificação por SMS ou WhatsApp — eles protegem suas contas contra roubo.';
+            } else if (pergunta === 'q2') {
+                acertou = (escolha === 'seguro');
+                explicacao = 'Acessar diretamente pelo canal oficial e conferir o endereço evita páginas falsas de phishing.';
+            } else if (pergunta === 'q3') {
+                acertou = (escolha === 'golpe');
+                explicacao = 'Links urgentes pedindo documentos e foto são comuns em fraudes de identidade e empréstimos falsos.';
+            } else if (pergunta === 'q4') {
+                acertou = (escolha === 'golpe');
+                explicacao = 'Perfis falsos e montagens com IA são usados em golpes e chantagens. Não envie fotos íntimas, bloqueie o contato, guarde provas e peça ajuda a um adulto ou responsável.';
+            }
+
+            if (acertou) {
+                elementoResposta.innerHTML = '<strong>Acertou!</strong> ' + explicacao;
+                elementoResposta.className = 'resposta-quiz correta';
+            } else {
+                elementoResposta.innerHTML = '<strong>Atenção:</strong> ' + explicacao;
+                elementoResposta.className = 'resposta-quiz incorreta';
+            }
+        }
+    </script>
+</body>
+</html>
